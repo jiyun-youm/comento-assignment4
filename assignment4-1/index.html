@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Project #1 시계</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="page">
+    <h1 class="title">Project#1 시계</h1>
+
+    <section id="clockFrame" class="frame">
+      <div class="battery" id="batteryBox">배터리 : <span id="batteryValue">100</span>%</div>
+
+      <div class="content">
+        <div class="left">
+          <div class="label">시간</div>
+          <div class="time-box" id="timeBox">
+            <span id="timeText">----</span>
+          </div>
+
+          <div class="alarm-row">
+            <div class="label small">알람</div>
+
+            <div class="inputs">
+              <input id="h" type="number" min="0" max="23" placeholder="시" />
+              <input id="m" type="number" min="0" max="59" placeholder="분" />
+              <input id="s" type="number" min="0" max="59" placeholder="초" />
+              <input id="memo" type="text" placeholder="알람 내용" />
+              <button id="addBtn" type="button">추가</button>
+            </div>
+
+            <p class="hint" id="hint"></p>
+          </div>
+        </div>
+
+        <div class="right">
+          <div class="label">알람 현황</div>
+          <div class="alarm-board" id="alarmBoard">
+            <ul class="alarm-list" id="alarmList"></ul>
+            <div class="empty" id="emptyText">등록된 알람이 없습니다.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>

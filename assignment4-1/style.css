@@ -1,0 +1,180 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+  background: #ffffff;
+  color: #111;
+}
+
+.page {
+  width: min(980px, 92vw);
+  margin: 40px auto;
+}
+
+.title {
+  font-size: 38px;
+  margin: 0 0 20px;
+  font-weight: 800;
+}
+
+.frame {
+  border: 2px solid #8b93a2;
+  padding: 26px 24px;
+  position: relative;
+  min-height: 260px;
+}
+
+.battery {
+  position: absolute;
+  right: 22px;
+  top: 18px;
+  border: 2px solid #8b93a2;
+  padding: 8px 12px;
+  font-weight: 700;
+  background: #fff;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 28px;
+  margin-top: 20px;
+}
+
+.label {
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.label.small { margin-bottom: 0; }
+
+.time-box {
+  border: 2px solid #8b93a2;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e9ecef;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.time-box span {
+  font-size: 18px;
+}
+
+.alarm-row {
+  margin-top: 14px;
+}
+
+.inputs {
+  display: grid;
+  grid-template-columns: 72px 72px 72px 90px;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+input {
+  height: 34px;
+  border: 2px solid #8b93a2;
+  padding: 0 10px;
+  font-weight: 700;
+}
+
+button {
+  height: 34px;
+  border: 2px solid #8b93a2;
+  background: #ffffff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+button:hover { filter: brightness(0.98); }
+
+.hint {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #666;
+  min-height: 18px;
+}
+
+.alarm-board {
+  border: 2px solid #8b93a2;
+  min-height: 120px;
+  padding: 12px;
+  background: #fff;
+}
+
+.alarm-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.alarm-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #d7dbe3;
+  padding: 8px 10px;
+  background: #f7f8fa;
+  font-weight: 700;
+}
+
+.alarm-item .time {
+  font-variant-numeric: tabular-nums;
+}
+
+.alarm-item .actions {
+  display: flex;
+  gap: 6px;
+}
+
+.alarm-item .del {
+  height: 28px;
+  border: 1px solid #8b93a2;
+  background: #fff;
+  font-weight: 800;
+  padding: 0 10px;
+}
+
+.empty {
+  margin-top: 10px;
+  color: #777;
+  font-size: 13px;
+}
+
+/* ===== 배터리 0% 상태 (FR2) ===== */
+.dead-mode body { background: #000; }
+
+.dead {
+  border-color: #222;
+  background: #000;
+}
+
+.dead .battery,
+.dead .right,
+.dead .alarm-row,
+.dead .label,
+.dead .alarm-board {
+  display: none !important;
+}
+
+.dead .content {
+  grid-template-columns: 1fr;
+  margin-top: 0;
+}
+
+.dead .time-box {
+  background: #000;
+  border-color: #444;
+  height: 120px;
+}
+
+.dead .time-box span {
+  color: #fff;
+  font-size: 22px;
+}
